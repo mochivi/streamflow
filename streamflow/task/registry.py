@@ -8,10 +8,13 @@ class TaskRegistry:
         self.tasks = {}
 
     def register(self, task: TaskProtocol) -> None:
-        ...
+        self.tasks[task.name] = task
 
-    def get(self, task: str) -> TaskProtocol:
-        ...
+    def get(self, task: str) -> TaskProtocol | None:
+        try:
+            return self.tasks[task]
+        except KeyError:
+            return None
 
     def list(self) -> dict:
         return self.tasks
@@ -19,20 +22,3 @@ class TaskRegistry:
     def discover(self, module: str, recursive: bool = False) -> dict:
         """Discover tasks in a given module"""
         ...
-
-# # Decorator task registration function
-# def streaming_task(
-#     name: str,
-#     input_schema: dict,
-#     output_schema: dict,
-#     config: TaskConfig,
-#     retry_policy: None = None
-# ) -> Callable[..., TaskProtocol]:
-#     def decorator(func: Callable[[dict], dict]):
-#         return StreamingTask(
-#             name=name,
-#             func=func,
-#             config=config,
-#             retry_policy=retry_policy,
-#         )
-#     return decorator

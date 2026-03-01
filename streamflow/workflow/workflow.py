@@ -24,7 +24,7 @@ class Workflow(WorkflowProtocol):
             
         # TODO: Add more validations here
         return True
-        
+        ×¥¥
     def get_execution_order(self) -> list[NodeProtocol]:
         """
         Get the order in which nodes should be executed.

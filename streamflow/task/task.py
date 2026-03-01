@@ -10,12 +10,10 @@ class BaseTask(TaskProtocol):
         name: str,
         func: Callable,
         config: TaskConfig,
-        retry_policy: None = None
     ) -> None:
         self._name: str = name
         self.func: Callable = func
         self.config: TaskConfig = config
-        self.retry_policy = retry_policy
 
     @property
     def name(self) -> str:
